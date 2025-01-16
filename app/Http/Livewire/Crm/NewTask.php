@@ -109,12 +109,15 @@ class NewTask extends Component
             'id_qoute' => $this->qouteSelected,
             'id_cliente' => $this->clientSelected,
             'id_contact' => $this->contactSelected,
+            'id_asesor' => Auth::user()->id,
         ]);
 
         session()->flash('success_message', 'Tarea creada exitosamente.');
         $this->clearForm();
         $this->loadList();
     }
+
+
     public function clearForm()
     {
         $this->taskName = "";

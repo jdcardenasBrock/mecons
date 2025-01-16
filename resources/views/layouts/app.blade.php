@@ -21,8 +21,6 @@
     <link href="{{ asset('css/app.css') }}" rel="stylesheet">
     <meta name="robots" content="noindex, nofollow">
     @livewireStyles
-    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
-    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 </head>
 
 <body>
@@ -78,6 +76,7 @@
         </main>
     </div>
     @livewireScripts
+    <script src="//unpkg.com/alpinejs" defer></script>
 </body>
 
 </html>

@@ -10,5 +10,5 @@ class Task extends Model
     use HasFactory;
     protected $fillable=['id','taskName','startDate','expyreDate','durationDays',
     'current_status','extendedDate', 'notes','id_asesor','id_contact',
-    'id_qoute', 'id_cliente','created_by'];
+    'id_qoute', 'id_cliente','created_by','task_Principal'];
 }

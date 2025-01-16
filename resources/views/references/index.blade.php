@@ -58,7 +58,7 @@
                                             <input type="number" class="form-control" step="0.01" id="weights_pounds" name="weights_pounds" placeholder="">
                                         </div>
                                         <div class="form-group">
-                                            <label>Volumen m3</label>
+                                            <label>Volumen cm3</label>
                                             <input type="number" class="form-control" step="0.01" id="volume" name="volume" placeholder="">
                                         </div>
                                         <div class="form-group">
@@ -107,7 +107,7 @@
                                             <input type="number" class="form-control" step="0.01"  id="edit_weights_pounds" name="edit_weights_pounds" placeholder="">
                                         </div>
                                         <div class="form-group">
-                                            <label>Volumen m3</label>
+                                            <label>Volumen cm3</label>
                                             <input type="number" class="form-control" step="0.01" id="edit_volume" name="edit_volume" placeholder="">
                                         </div>
                                         <div class="form-group">
@@ -227,7 +227,7 @@
                         <th>Id</th>
                         <th>Referencia</th>
                         <th>Peso en Libras</th>
-                        <th>Volumen</th>
+                        <th>Volumen cm3</th>
                         <th>Descripción</th>
                         <th>Marca</th>
                         <th>Notas</th>

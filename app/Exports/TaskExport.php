@@ -69,7 +69,7 @@ class TaskExport implements FromCollection, WithHeadings, WithMapping, WithStyle
             $task->id,
             $task->statusSell,
             $startDateconverted,
-            $task->expyreDay,
+            $task->expyreDate,
             $expiryDateconverted,
             $labelExpiryDays,
             ucwords(strtolower($task->asesor)),

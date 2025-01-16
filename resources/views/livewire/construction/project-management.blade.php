@@ -78,6 +78,21 @@
                                     @enderror
                                 </div>
                             </div>
+                            <div class="form-group col-md-6">
+                                <div class="form-group">
+                                    <label for="cliente_id">Cliente  <span class="text-danger">*</span></label>
+                                    <select name="cliente_id" id="cliente_id" class="form-control" wire:model.defer="cliente_id">
+                                        <option value="">Seleccionar</option>
+                                        @foreach ($clients as $client )
+                                        <option value="{{$client->id}}">{{$client->name}}</option>
+                                        @endforeach
+                                    </select>
+
+                                    @error('cliente_id')
+                                    <small class="text-danger" role="alert">{{ $message }} </small>
+                                    @enderror
+                                </div>
+                            </div>
                         </div>
                         <button type="submit" class="btn btn-primary mb-0">Guardar Proyecto</button>
                         <a href="{{route('project_Managment')}}">

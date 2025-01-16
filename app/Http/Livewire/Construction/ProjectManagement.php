@@ -2,12 +2,18 @@
 
 namespace App\Http\Livewire\Construction;
 
+use App\Models\clients;
 use Livewire\Component;
 use App\Models\Project;
 
 class ProjectManagement extends Component
 {
     public $name, $contract_number, $invoice_number, $start_date, $estimated_end_date, $engineer_in_charge, $architect_in_charge;
+    public $clients,$cliente_id;
+    public function mount()
+    {
+        $this->clients = clients::select('id', 'name')->get();
+    }
 
     public function saveProject()
     {
@@ -16,6 +22,7 @@ class ProjectManagement extends Component
             'contract_number' => 'required',
             'invoice_number' => 'required',
             'architect_in_charge' => 'required',
+            'cliente_id' => 'required',
         ]);
 
         Project::create([
@@ -30,6 +37,7 @@ class ProjectManagement extends Component
             'total_cost' => 0,
             'profit' => 0,
             'margin' => 0,
+            'id_cliente' => $this->cliente_id
         ]);
         return redirect(route('project_Managment'));
         $this->emit('projectCreated', 'Proyecto creado exitosamente.');

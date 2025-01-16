@@ -26,7 +26,9 @@ return new class extends Migration
             $table->decimal('total_cost', 15, 2);
             $table->decimal('profit', 15, 2);
             $table->decimal('margin', 5, 2);
-            $table->timestamps();
+            $table->unsignedBigInteger('id_cliente');
+            $table->foreign('id_cliente')->references('id')->on('clients');
+            $table->timestamps();  
         });        
     }
 

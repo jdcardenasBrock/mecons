@@ -32,14 +32,14 @@ class TaskList extends Component
         set_time_limit(300);
 
         $this->exportLoadingExcel = true;
-        $dataTask = Task::select('tasks.id', 'expyreDay', 'winReason', 'statusSell', 'startDate', 'notes', 'id_asesor', 'id_contact', 'id_qoute', 'tasks.id_cliente', 'users.name as asesor', 'clients.name as clienteName', 'cotizacions.num_cotizacion as qouteName')
+        $dataTask = Task::select('tasks.id', 'expyreDate', 'winReason', 'statusSell', 'startDate', 'notes', 'id_asesor', 'id_contact', 'id_qoute', 'tasks.id_cliente', 'users.name as asesor', 'clients.name as clienteName', 'cotizacions.num_cotizacion as qouteName')
             ->leftJoin('users', 'users.id', 'id_asesor')
             ->leftJoin('contacto_clientes', 'contacto_clientes.id', 'id_contact')
             ->leftJoin('cotizacions', 'cotizacions.id', 'id_qoute')
             ->leftJoin('clients', 'clients.id', 'tasks.id_cliente')
             ->addSelect([
-                'fecha_vencimiento' => DB::raw('DATE_ADD(startDate, INTERVAL expyreDay DAY) as fecha_vencimiento'),
-                'dias_restantes' => DB::raw('DATEDIFF(DATE_ADD(startDate, INTERVAL expyreDay DAY), CURDATE()) as dias_restantes'),
+                'fecha_vencimiento' => DB::raw('DATE_ADD(startDate, INTERVAL expyreDate DAY) as fecha_vencimiento'),
+                'dias_restantes' => DB::raw('DATEDIFF(DATE_ADD(startDate, INTERVAL expyreDate DAY), CURDATE()) as dias_restantes'),
             ])
             ->when($this->selectedClient, function ($query) {
                 return $query->where('tasks.id_cliente', $this->selectedClient);
@@ -48,15 +48,15 @@ class TaskList extends Component
                 return $query->where('cotizacions.num_cotizacion', 'like', '%' . $this->qouteNumber . '%');
             })
             ->when($this->upcomingDueDays, function ($query) {
-                return $query->whereRaw('DATEDIFF(DATE_ADD(startDate, INTERVAL expyreDay DAY), CURDATE()) <= ?', [$this->upcomingDueDays]);
+                return $query->whereRaw('DATEDIFF(DATE_ADD(startDate, INTERVAL expyreDate DAY), CURDATE()) <= ?', [$this->upcomingDueDays]);
             })
             ->orderBy(DB::raw('
                     CASE
-                        WHEN DATEDIFF(DATE_ADD(startDate, INTERVAL expyreDay DAY), CURDATE()) >= 0 THEN 0
+                        WHEN DATEDIFF(DATE_ADD(startDate, INTERVAL expyreDate DAY), CURDATE()) >= 0 THEN 0
                         ELSE 1
                     END
                 '), 'asc')
-            ->orderBy(DB::raw('DATEDIFF(DATE_ADD(startDate, INTERVAL expyreDay DAY), CURDATE())'), 'asc')
+            ->orderBy(DB::raw('DATEDIFF(DATE_ADD(startDate, INTERVAL expyreDate DAY), CURDATE())'), 'asc')
             ->get();
             $filePath = 'excel/TAREAS_' . time() . '.xlsx';
             Excel::store(new TaskExport($dataTask),$filePath,'public');
@@ -66,14 +66,14 @@ class TaskList extends Component
     public function exportToPDF()
     {
         $this->exportLoading = true;
-        $dataTask = Task::select('tasks.id', 'expyreDay', 'winReason', 'statusSell', 'startDate', 'notes', 'id_asesor', 'id_contact', 'id_qoute', 'tasks.id_cliente', 'users.name as asesor', 'clients.name as clienteName', 'cotizacions.num_cotizacion as qouteName')
+        $dataTask = Task::select('tasks.id', 'expyreDate', 'winReason', 'statusSell', 'startDate', 'notes', 'id_asesor', 'id_contact', 'id_qoute', 'tasks.id_cliente', 'users.name as asesor', 'clients.name as clienteName', 'cotizacions.num_cotizacion as qouteName')
             ->leftJoin('users', 'users.id', 'id_asesor')
             ->leftJoin('contacto_clientes', 'contacto_clientes.id', 'id_contact')
             ->leftJoin('cotizacions', 'cotizacions.id', 'id_qoute')
             ->leftJoin('clients', 'clients.id', 'tasks.id_cliente')
             ->addSelect([
-                'fecha_vencimiento' => DB::raw('DATE_ADD(startDate, INTERVAL expyreDay DAY) as fecha_vencimiento'),
-                'dias_restantes' => DB::raw('DATEDIFF(DATE_ADD(startDate, INTERVAL expyreDay DAY), CURDATE()) as dias_restantes'),
+                'fecha_vencimiento' => DB::raw('DATE_ADD(startDate, INTERVAL expyreDate DAY) as fecha_vencimiento'),
+                'dias_restantes' => DB::raw('DATEDIFF(DATE_ADD(startDate, INTERVAL expyreDate DAY), CURDATE()) as dias_restantes'),
             ])
             ->when($this->selectedClient, function ($query) {
                 return $query->where('tasks.id_cliente', $this->selectedClient);
@@ -82,15 +82,15 @@ class TaskList extends Component
                 return $query->where('cotizacions.num_cotizacion', 'like', '%' . $this->qouteNumber . '%');
             })
             ->when($this->upcomingDueDays, function ($query) {
-                return $query->whereRaw('DATEDIFF(DATE_ADD(startDate, INTERVAL expyreDay DAY), CURDATE()) <= ?', [$this->upcomingDueDays]);
+                return $query->whereRaw('DATEDIFF(DATE_ADD(startDate, INTERVAL expyreDate DAY), CURDATE()) <= ?', [$this->upcomingDueDays]);
             })
             ->orderBy(DB::raw('
         CASE
-            WHEN DATEDIFF(DATE_ADD(startDate, INTERVAL expyreDay DAY), CURDATE()) >= 0 THEN 0
+            WHEN DATEDIFF(DATE_ADD(startDate, INTERVAL expyreDate DAY), CURDATE()) >= 0 THEN 0
             ELSE 1
         END
     '), 'asc')
-            ->orderBy(DB::raw('DATEDIFF(DATE_ADD(startDate, INTERVAL expyreDay DAY), CURDATE())'), 'asc')
+            ->orderBy(DB::raw('DATEDIFF(DATE_ADD(startDate, INTERVAL expyreDate DAY), CURDATE())'), 'asc')
             ->get();
         $currentDate = Carbon::now()->format('d/m/Y');
 
@@ -107,14 +107,14 @@ class TaskList extends Component
     }
     public function render()
     {
-        $this->dataTask = Task::select('tasks.id', 'expyreDay', 'winReason', 'statusSell', 'startDate', 'notes', 'id_asesor', 'id_contact', 'id_qoute', 'tasks.id_cliente', 'users.name as asesor', 'clients.name as clienteName', 'cotizacions.num_cotizacion as qouteName')
+        $this->dataTask = Task::select('tasks.id', 'expyreDate', 'winReason', 'statusSell', 'startDate', 'notes', 'id_asesor', 'id_contact', 'id_qoute', 'tasks.id_cliente', 'users.name as asesor', 'clients.name as clienteName', 'cotizacions.num_cotizacion as qouteName')
             ->leftJoin('users', 'users.id', 'id_asesor')
             ->leftJoin('contacto_clientes', 'contacto_clientes.id', 'id_contact')
             ->leftJoin('cotizacions', 'cotizacions.id', 'id_qoute')
             ->leftJoin('clients', 'clients.id', 'tasks.id_cliente')
             ->addSelect([
-                'fecha_vencimiento' => DB::raw('DATE_ADD(startDate, INTERVAL expyreDay DAY) as fecha_vencimiento'),
-                'dias_restantes' => DB::raw('DATEDIFF(DATE_ADD(startDate, INTERVAL expyreDay DAY), CURDATE()) as dias_restantes'),
+                'fecha_vencimiento' => DB::raw('DATE_ADD(startDate, INTERVAL expyreDate DAY) as fecha_vencimiento'),
+                'dias_restantes' => DB::raw('DATEDIFF(DATE_ADD(startDate, INTERVAL expyreDate DAY), CURDATE()) as dias_restantes'),
             ])
             ->when($this->selectedClient, function ($query) {
                 return $query->where('tasks.id_cliente', $this->selectedClient);
@@ -123,15 +123,15 @@ class TaskList extends Component
                 return $query->where('cotizacions.num_cotizacion', 'like', '%' . $this->qouteNumber . '%');
             })
             ->when($this->upcomingDueDays, function ($query) {
-                return $query->whereRaw('DATEDIFF(DATE_ADD(startDate, INTERVAL expyreDay DAY), CURDATE()) <= ?', [$this->upcomingDueDays]);
+                return $query->whereRaw('DATEDIFF(DATE_ADD(startDate, INTERVAL expyreDate DAY), CURDATE()) <= ?', [$this->upcomingDueDays]);
             })
             ->orderBy(DB::raw('
             CASE
-                WHEN DATEDIFF(DATE_ADD(startDate, INTERVAL expyreDay DAY), CURDATE()) >= 0 THEN 0
+                WHEN DATEDIFF(DATE_ADD(startDate, INTERVAL expyreDate DAY), CURDATE()) >= 0 THEN 0
                 ELSE 1
             END
         '), 'asc')
-            ->orderBy(DB::raw('DATEDIFF(DATE_ADD(startDate, INTERVAL expyreDay DAY), CURDATE())'), 'asc')
+            ->orderBy(DB::raw('DATEDIFF(DATE_ADD(startDate, INTERVAL expyreDate DAY), CURDATE())'), 'asc')
             ->get();
         return view('livewire.crm.task-list');
     }

@@ -25,7 +25,7 @@ class ProjectCosts extends Component
         $this->loadProjectData();
 
 
-        $this->projectinfo = Project::select('name', 'contract_number', 'invoice_number', 'start_date', 'estimated_end_date', 'engineer_in_charge', 'architect_in_charge', 'total_value', 'total_cost', 'profit', 'margin')->where('id', $project_id)->first();
+        $this->projectinfo = Project::select('name', 'contract_number', 'invoice_number', 'start_date', 'estimated_end_date', 'engineer_in_charge', 'architect_in_charge', 'total_value', 'total_cost', 'profit', 'margin','id_cliente')->where('id', $project_id)->first();
         $this->fillFormatEdit();
     }
     protected $messages = [
@@ -75,7 +75,6 @@ class ProjectCosts extends Component
             'value' => $decimalValue,
             'category' => $this->category,
         ]);
-
         return redirect()->route('manage_project', $this->project_id)
         ->with('message', 'Costo agregado exitosamente.');
     }
@@ -127,6 +126,17 @@ class ProjectCosts extends Component
         return redirect()->route('manage_project', $this->project_id)
         ->with('message', 'Costo agregado exitosamente.');
     }
+    public function dropCost($id){
+        try {
+            Cost::where('id',$id)->delete();
+
+        return redirect()->route('manage_project', $this->project_id)
+        ->with('messageCost', 'Costo eliminado exitosamente.');
+        } catch (\Throwable $th) {
+            //throw $th;
+        }
+    }
+
     public function render()
     {
         $this->costs = Cost::when($this->searchTerm, function ($query) {
@@ -141,7 +151,7 @@ class ProjectCosts extends Component
         })
             ->where('project_id', '=', $this->project_id)
             ->whereNotNull('project_id')
-            ->select('project_id', 'concept', 'date', 'invoice_number', 'contact', 'value', 'category')
+            ->select('id','project_id', 'concept', 'date', 'invoice_number', 'contact', 'value', 'category')
             ->orderBy('created_at', 'desc')
             ->get();
           

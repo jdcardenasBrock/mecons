@@ -34,8 +34,6 @@
     <link rel="stylesheet" href="{{ asset('css/main.css')}}" />
     <link rel="stylesheet" href="{{ asset('css/jquery.dataTables.min.css')}}" />
     <link rel="stylesheet" href="{{ asset('css/dore.light.bluenavy.min.css')}}" />
-    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
-    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     @stack('styles')
     @livewireStyles
 </head>
@@ -144,11 +142,11 @@
                             <i class="iconsminds-engineering"></i> Admin Maquinaria
                         </a>
                     </li>
-                    <!-- <li>
+                    <li>
                         <a href="{{route('crm')}}" style="text-align: center">
                             <i class="iconsminds-optimization"></i> CRM
                         </a>
-                    </li> -->
+                    </li>
                     @can('visualizar_cliente')
                     <li>
                         <a href="{{route('clients.index')}}" style="text-align: center">
@@ -253,7 +251,6 @@
     <script src="{{asset('js/jquery.dataTables.min.js')}}"></script>
     <script src="{{asset('js/vendor/bootstrap.bundle.min.js')}}"></script>
     <script src="{{asset('js/vendor/perfect-scrollbar.min.js')}}"></script>
-    <script src="{{asset('js/vendor/select2.full.js')}}"></script>
     <script src="{{asset('js/vendor/mousetrap.min.js')}}"></script>
     <script src="{{asset('js/vendor/jquery.contextMenu.min.js')}}"></script>
     <script src="{{asset('js/dore.script.js')}}"></script>
@@ -281,6 +278,7 @@
     </script>
     @stack('scripts')
     @livewireScripts
+    <script src="//unpkg.com/alpinejs" defer></script>
 </body>
 
 </html>

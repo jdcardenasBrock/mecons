@@ -19,7 +19,6 @@
     <link rel="stylesheet" href="{{ asset('css/vendor/bootstrap.min.css')}}" />
     <link rel="stylesheet" href="{{ asset('css/vendor/bootstrap.rtl.only.min.css')}}" />
     <link rel="stylesheet" href="{{ asset('css/vendor/fullcalendar.min.css')}}" />
-    <link rel="stylesheet" href="{{ asset('css/vendor/select2.min.css')}}" />
     <link rel="stylesheet" href="{{ asset('css/vendor/perfect-scrollbar.css')}}" />
     <link rel="stylesheet" href="{{ asset('css/vendor/glide.core.min.css')}}" />
     <link rel="stylesheet" href="{{ asset('css/vendor/bootstrap-stars.css')}}" />
@@ -135,11 +134,11 @@
                         </a>
                     </li>
                     
-                    <!-- <li>
+                    <li>
                         <a href="{{route('crm')}}" style="text-align: center">
                             <i class="iconsminds-optimization"></i> CRM
                         </a>
-                    </li> -->
+                    </li>
                     @can('visualizar_cliente')
                     <li>
                         <a href="{{route('clients.index')}}" style="text-align: center">
@@ -251,7 +250,6 @@
     <script src="{{asset('js/vendor/perfect-scrollbar.min.js')}}"></script>
     <script src="{{asset('js/vendor/progressbar.min.js')}}"></script>
     <script src="{{asset('js/vendor/jquery.barrating.min.js')}}"></script>
-    <script src="{{asset('js/vendor/select2.full.js')}}"></script>
     <script src="{{asset('js/vendor/nouislider.min.js')}}"></script>
     <script src="{{asset('js/vendor/bootstrap-datepicker.js')}}"></script>
     <script src="{{asset('js/vendor/Sortable.js')}}"></script>
@@ -260,6 +258,7 @@
     <script src="{{asset('js/dore.script.js')}}"></script>
     <script src="{{asset('js/scripts.js')}}"></script>
     @stack('scripts')
+    <script src="//unpkg.com/alpinejs" defer></script>
     @livewireScripts
 </body>
 </html>

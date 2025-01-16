@@ -24,8 +24,7 @@ return new class extends Migration
             $table->dateTime('extendedDate')->nullable();
             $table->text('notes')->nullable();
             $table->boolean('is_active')->default(true)->nullable();
-
-
+            $table->bigInteger("task_Principal");
             $table->unsignedBigInteger('created_by')->nullable();
             $table->foreign('created_by')->references('id')->on('users');
             $table->unsignedBigInteger('id_contact')->nullable();

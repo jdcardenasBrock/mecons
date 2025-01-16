@@ -1,8 +1,8 @@
 <div>
     @if ($message)
-    <div class="alert alert-success">
-        {{ $message }}
-    </div>
+        <div class="alert alert-success">
+            {{ $message }}
+        </div>
     @endif
 
     <table class="table table-bordered" id="projects-table">
@@ -17,26 +17,28 @@
         </thead>
         <tbody>
             @foreach ($projects as $project)
-            <tr>
-                <td>{{ strtoupper($project->name) }}</td>
-                <td>{{ $project->contract_number }}</td>
-                <td>{{ $project->start_date }}</td>
-                <td>{{ $project->engineer_in_charge }}</td>
-                <td>
-                    <button class="btn btn-outline-primary btn-xs dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                        Opciones
-                    </button>
-                    <div class="dropdown-menu" x-placement="bottom-start" style="position: absolute; will-change: transform; top: 0px; left: 0px; transform: translate3d(0px, 25.8px, 0px);">
-                        <a href="{{route('manage_project',$project->id)}}">
-                            <button type="button" class="dropdown-item">Gestionar</button></a>
-                        <a href=" #">
-                            <button type="button" class="dropdown-item">Eliminar</button></a>
-                    </div>
+                <tr>
+                    <td>{{ strtoupper($project->name) }}</td>
+                    <td>{{ $project->contract_number }}</td>
+                    <td>{{ $project->start_date }}</td>
+                    <td>{{ $project->engineer_in_charge }}</td>
+                    <td>
+                        <button class="btn btn-outline-primary btn-xs dropdown-toggle" type="button"
+                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            Opciones
+                        </button>
+                        <div class="dropdown-menu" x-placement="bottom-start"
+                            style="position: absolute; will-change: transform; top: 0px; left: 0px; transform: translate3d(0px, 25.8px, 0px);">
+                            <a href="{{ route('manage_project', $project->id) }}">
+                                <button type="button" class="dropdown-item">Gestionar</button></a>
+                            <button type="button" class="dropdown-item"
+                                wire:click="$emit('confirmDeletion', {{ $project->id }})">Eliminar</button>
+                        </div>
+                    </td>
 
-
-
-                </td>
-            </tr>
+                    <!-- Agrega el componente de modal -->
+                    <livewire:confirm-delete-modal />
+                </tr>
             @endforeach
         </tbody>
     </table>

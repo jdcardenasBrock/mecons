@@ -47,7 +47,7 @@
                 <th scope="row" class="text-center">{{$task->id}}</th>
                 <th scope="row" class="text-center">{{$task->statusSell}}</th>
                 <th scope="row" class="text-center">{{\Carbon\Carbon::parse($task->startDate)->format('Y-m-d')}}</th>
-                <th scope="row" class="text-center">{{$task->expyreDay}}</th>
+                <th scope="row" class="text-center">{{$task->expyreDate}}</th>
                 <th scope="row" class="text-center">
                     @if ($task->startDate)
                     <span style="color: #FF6A05;">{{ \Carbon\Carbon::parse($task->fecha_vencimiento)->format('Y-m-d') }}</span>

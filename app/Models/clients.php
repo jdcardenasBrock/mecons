@@ -36,6 +36,10 @@ class clients extends Model
     {
         return $this->belongsTo(cotizacion::class, 'client_id', 'id');
     }
+    public function project()
+    {
+        return $this->belongsTo(Project::class, 'id_cliente', 'id');
+    }
 
     public function equipos()
     {
