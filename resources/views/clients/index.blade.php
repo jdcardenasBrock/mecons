@@ -6,7 +6,7 @@
         <div class="col-12">
             <div class="mb-2">
                 <h1>Maestro de Clientes</h1>
-                
+
                 <div class="top-right-button-container">
                     @can('crear_cliente')
                     <button type="button" class="btn btn-outline-primary btn-lg top-right-button  mr-1" data-toggle="modal" data-backdrop="static" data-target="#addClientsModal">Agregar Nuevo Registro</button>
@@ -129,13 +129,13 @@
 
 
             <div class="separator mb-5"></div>
-          
-     
+
+
         @can('visualizar_cliente')
             <table class="table table-bordered" id="clients_table">
                 <thead>
                     <tr>
-                        
+
                         <th>Nombre del Cliente</th>
                         <th>Numero de Identificación</th>
                         <th>Página Web</th>
@@ -155,10 +155,10 @@
 @push('scripts')
     <script src="{{asset('js/clients.js')}}"></script>
    <script>
-       
 
-        
-      
+
+
+
     var ClientsTable= $('#clients_table').DataTable({
                 "language": {
                 "decimal": "",
@@ -187,7 +187,7 @@
                 ajax: {
                     url: '{!! route('Clients.data') !!}',
                 },
-                
+
                 columns: [
                     { data: 'name', name: 'name' },
                     { data: 'typeNumID', name: 'numID'},
@@ -224,7 +224,7 @@
                 alert( 'Error 101-1 : No se puede Eliminar - Este registro hace parte de otro modulo!' );
             });
             return false;
-                
+
         }
     }
     function vaciarEditInputs(){
@@ -265,6 +265,6 @@
             return false;
     }
 
-   
+
     </script>
 @endpush

@@ -917,7 +917,6 @@
     let infoClient = @json($client);
     let strArray = JSON.parse(infoQoute.array);
     let Finalarray = strArray.split(',');
-    console.log(Finalarray);
     $(document).ready(function() {
         setBlankForms();
         fillQoute(infoQoute, infoClient);

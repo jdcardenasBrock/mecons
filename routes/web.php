@@ -10,6 +10,10 @@ use App\Http\Controllers\ClientsController;
 use App\Http\Controllers\ProvidersController;
 use App\Http\Controllers\CotizacionController;
 use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\TaskController;
+use App\Http\Controllers\ReparacionesController;
+use App\Http\Controllers\CategoriaController;
+use App\Http\Controllers\ComponenteController;
 use App\Models\clients;
 
 
@@ -46,6 +50,10 @@ Route::group(['middleware' => 'auth'], function () {
     Route::get('/new_task', function () {
         return view('crm.newTask');
     })->name("new_task");
+
+    Route::get('/view_task/{id}', function ($id) {
+        return view('crm.viewTask', compact('id'));
+    })->name("view_task");
 
     Route::get('/tasks/{taskId}/subtasks', function ($taskId) {
         return view('crm.newsubTask', ['taskId' => $taskId]);
@@ -122,4 +130,22 @@ Route::group(['middleware' => 'auth'], function () {
     Route::get('ajax/request/showProvider', function () {
         return false;
     })->name('ajax.ruta.showProvider');
+
+    Route::get('/api/tareas/{clienteId}', [TaskController::class, 'getTasksByClient']);
+    Route::get('/api/tarea/{id}', [TaskController::class, 'getTaskDetails']);
+
+    // Resources para el modulo de reparaciones
+    Route::resource('reparaciones', ReparacionesController::class);
+    Route::get('datatableReparaciones', [App\Http\Controllers\ReparacionesController::class, 'anyData'])->name('reparaciones.data');
+    Route::get('reparaciones/ajax/modelos/{marca_id}', [App\Http\Controllers\ReparacionesController::class, 'getModelos'])->name('reparaciones.getModelos');
+    Route::get('reparaciones/ajax/nombres/{modelo_id}', [App\Http\Controllers\ReparacionesController::class, 'getNombres'])->name('reparaciones.getNombres');
+    Route::get('reparaciones/ajax/componentes/{categoria_id}', [App\Http\Controllers\ReparacionesController::class, 'getComponentes'])->name('reparaciones.getComponentes');
+
+    // CRUD Categorías
+    Route::resource('categorias', CategoriaController::class);
+    Route::get('datatableCategorias', [CategoriaController::class, 'anyData'])->name('categorias.data');
+
+    // CRUD Componentes
+    Route::resource('componentes', ComponenteController::class);
+    Route::get('datatableComponentes', [ComponenteController::class, 'anyData'])->name('componentes.data');
 });

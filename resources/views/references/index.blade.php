@@ -374,7 +374,6 @@
     function assign(event){
         $('#AssignReference').modal('show');
         document.getElementById("_assign_id").value="";
-        console.log("este es el id"+event.id);
         document.getElementById("_assign_id").value=event.id;
     }
     function show(event){
