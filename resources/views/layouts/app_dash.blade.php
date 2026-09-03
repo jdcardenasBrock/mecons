@@ -27,7 +27,8 @@
     <link rel="stylesheet" href="{{ asset('css/vendor/component-custom-switch.min.css')}}" />
     <link rel="stylesheet" href="{{ asset('css/main.css')}}" />
     <link rel="stylesheet" href="{{ asset('css/jquery.dataTables.min.css')}}" />
-    @livewireStyles
+    @stack('styles')
+    {{-- @livewireStyles --}}
 </head>
 
 
@@ -55,7 +56,7 @@
                 </svg>
             </a>
 
-            
+
         </div>
 
 
@@ -66,7 +67,7 @@
 
         <div class="navbar-right">
             <div class="header-icons d-inline-block align-middle">
-                
+
 
                 <button class="header-icon btn btn-empty d-none d-sm-inline-block" type="button" id="fullScreenButton">
                     <i class="simple-icon-size-fullscreen"></i>
@@ -133,7 +134,11 @@
                             <i class="iconsminds-engineering"></i> Admin Maquinaria
                         </a>
                     </li>
-                    
+                    <li>
+                        <a href="#reparaciones" style="text-align: center">
+                            <i class="iconsminds-wrench"></i> Maestro de Reparaciones
+                        </a>
+                    </li>
                     <li>
                         <a href="{{route('crm')}}" style="text-align: center">
                             <i class="iconsminds-optimization"></i> CRM
@@ -141,7 +146,7 @@
                     </li>
                     @can('visualizar_cliente')
                     <li>
-                        <a href="{{route('clients.index')}}" style="text-align: center">
+                        <a href="{{ route('clients.index') }}" style="text-align: center">
                             <i class="iconsminds-business-mens"></i> Maestro Clientes
                         </a>
                     </li>
@@ -160,7 +165,7 @@
                         </a>
                     </li>
                     @endcan
-                    
+
 
                 </ul>
             </div>
@@ -168,11 +173,11 @@
 
         <div class="sub-menu">
             <div class="scroll">
-              
-                  
+
+
                 <ul class="list-unstyled" data-link="permissions">
 
-                    
+
                     <li>
                         <a href="#" data-toggle="collapse" data-target="#collapseForms" aria-expanded="true"
                             aria-controls="collapseForms" class="rotate-arrow-icon opacity-50">
@@ -205,7 +210,43 @@
                         </div>
                     </li>
 
-               
+
+                </ul>
+
+                <ul class="list-unstyled" data-link="clientes">
+                    <li>
+                        <a href="{{ route('clients.index') }}">
+                            <i class="simple-icon-people"></i> <span class="d-inline-block">Maestro de Clientes</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <ul class="list-unstyled" data-link="reparaciones">
+                    <li>
+                        <a href="#" data-toggle="collapse" data-target="#collapseReparaciones" aria-expanded="true"
+                            aria-controls="collapseReparaciones" class="rotate-arrow-icon opacity-50">
+                            <i class="simple-icon-arrow-down"></i> <span class="d-inline-block">Maestro de Reparaciones</span>
+                        </a>
+                        <div id="collapseReparaciones" class="collapse show">
+                            <ul class="list-unstyled inner-level-menu">
+                                <li>
+                                    <a href="{{ route('reparaciones.index') }}">
+                                        <i class="simple-icon-wrench"></i> <span class="d-inline-block">Reparaciones</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="{{ route('categorias.index') }}">
+                                        <i class="simple-icon-folder"></i> <span class="d-inline-block">Categorías</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="{{ route('componentes.index') }}">
+                                        <i class="simple-icon-settings"></i> <span class="d-inline-block">Componentes</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
                 </ul>
 
             </div>
@@ -259,6 +300,6 @@
     <script src="{{asset('js/scripts.js')}}"></script>
     @stack('scripts')
     <script src="//unpkg.com/alpinejs" defer></script>
-    @livewireScripts
+    {{-- @livewireScripts --}}
 </body>
 </html>

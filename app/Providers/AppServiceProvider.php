@@ -24,8 +24,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        Carbon::setUTF8(true);
-        Carbon::setLocale(config('app.locale'));
+        Carbon::setLocale('es');
         setlocale(LC_ALL, 'es_CO', 'es', 'CO', 'es_CO.utf8');
     }
 }

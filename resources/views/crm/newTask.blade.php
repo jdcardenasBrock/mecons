@@ -1,4 +1,7 @@
 @extends('layouts.app_page')
+
+@section('livewire', true)
+
 @section('content')
 
 <div class="container-fluid">
@@ -9,7 +12,7 @@
             </div>
 
             <div class="separator mb-5"></div>
-          
+
             <livewire:crm.new-task/>
         </div>
     </div>

@@ -45,4 +45,10 @@ class clients extends Model
     {
         return $this->hasMany(equipoCliente::class, 'id_cliente');
     }
+
+    public function categorias()
+    {
+        return $this->belongsToMany(CategoriaCliente::class, 'categoria_client', 'client_id', 'categoria_id')
+                    ->withTimestamps();
+    }
 }

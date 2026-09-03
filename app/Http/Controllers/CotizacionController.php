@@ -127,7 +127,7 @@ class CotizacionController extends Controller
             $chage_number->num_cotizacion=$cotizacion->id;
             $chage_number->rel_qoute=$cotizacion->id;
             $chage_number->save();
-            return json_encode(['success' => true]);
+            return json_encode(['success' => true,'id'=>$cotizacion->id]);
         }
 
     }

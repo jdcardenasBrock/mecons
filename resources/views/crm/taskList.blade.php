@@ -1,4 +1,7 @@
 @extends('layouts.app_page')
+
+@section('livewire', true)
+
 @section('content')
 
 <div class="container-fluid">

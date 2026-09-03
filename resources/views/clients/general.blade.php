@@ -10,7 +10,7 @@
 
 
             <div class="separator mb-5"></div>
-            <livewire:clients.equipment-general/>
+            <livewire:clients.equipment-general/> 
         </div>
     </div>
 </div>
@@ -18,51 +18,111 @@
 
 @endsection
 @push('scripts')
-    <script src="{{asset('js/clients.js')}}"></script>
-   <script>
-       
-
-        
+    <script src="{{asset('js/clients.js')}}"></script>  
+    <!-- Buttons extension CSS -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.1/css/buttons.dataTables.min.css">
+    <!-- Buttons extension -->
+    <script src="https://cdn.datatables.net/buttons/2.4.1/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.print.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script> 
+   <script>               
       
-    var ClientsTable= $('#clients_table').DataTable({
-                "language": {
-                "decimal": "",
-                "emptyTable": "No hay información",
-                "info": "Mostrando _START_ a _END_ de _TOTAL_ Entradas",
-                "infoEmpty": "Mostrando 0 to 0 of 0 Entradas",
-                "infoFiltered": "(Filtrado de _MAX_ total entradas)",
-                "infoPostFix": "",
-                "thousands": ",",
-                "lengthMenu": "Mostrar _MENU_ Entradas",
-                "loadingRecords": "Cargando...",
-                "processing": "Procesando...",
-                "search": "Buscar:",
-                "zeroRecords": "Sin resultados encontrados",
-                    "paginate": {
-                        "first": "Primero",
-                        "last": "Ultimo",
-                        "next": "Siguiente",
-                        "previous": "Anterior"
-                    }
-                },
-                responsive: true,
-                processing: true,
-                serverSide: true,
-                Search:true,
-                ajax: {
-                    url: '{!! route('Clients.data') !!}',
-                },
+    var ClientsTable= $('#clients_table').DataTable({                
+        "language": {
+        "decimal": "",
+        "emptyTable": "No hay información",
+        "info": "Mostrando _START_ a _END_ de _TOTAL_ Entradas",
+        "infoEmpty": "Mostrando 0 to 0 of 0 Entradas",
+        "infoFiltered": "(Filtrado de _MAX_ total entradas)",
+        "infoPostFix": "",
+        "thousands": ",",
+        "lengthMenu": "Mostrar _MENU_ Entradas",
+        "loadingRecords": "Cargando...",
+        "processing": "Procesando...",
+        "search": "Buscar:",
+        "zeroRecords": "Sin resultados encontrados",
+            "paginate": {
+                "first": "Primero",
+                "last": "Ultimo",
+                "next": "Siguiente",
+                "previous": "Anterior"
+            }
+        },
+        responsive: true,
+        processing: true,
+        serverSide: true,
+        Search:true,
+        ajax: {
+            url: '{!! route('Equipments.data') !!}',
+        },
+        dom: 'Bfrtip', // << NECESARIO para mostrar los botones
+        buttons: [
+            // {
+            //     extend: 'csvHtml5',
+            //     text: 'Exportar CSV',
+            //     exportOptions: {
+            //         columns: ':visible' // o [0,1,2,3,...] si quieres especificar columnas
+            //     }
+            // },
+            {
+                extend: 'excelHtml5',
+                text: 'Exportar Excel'
+            },
+            // {
+            //     extend: 'pdfHtml5',
+            //     text: 'Exportar PDF'
+            // },
+            {
+                extend: 'print',
+                text: 'Imprimir'
+            }
+        ],
+        columns: [
+            { data: 'cliente_equipo', name: 'clients.name', orderable:false},
+            { data: 'marca_name', name: 'marcas.nombre', orderable:false},
+            { data: 'modelo_name', name: 'modelos.nombre', orderable:false},
+            { data: 'nombre_modelo_name', name: 'nombre_modelos.nombre', orderable:false},
+            { data: 'serial', name: 'serial', orderable:false},
+            { data: 'numero_interno', name: 'numero_interno', orderable:false},
+            { data: 'ubicacion', name: 'ubicacion', orderable:false},
+            // { data: 'typeNumID', name: 'numID'},
+            // { data: 'direccion', name: 'direccion' , orderable:false, searchable:false},
+            // { data: 'telefono', name: 'telefono' , orderable:false, searchable:false},
+            // {data: 'marginPorc', name:'marginPorc'},
+            // { data: 'date_created', name: 'date_created', orderable:false, searchable:false },
+            // { data: 'actions', name: 'actions', orderable:false, searchable:false },
+        ],
+        initComplete: function () {
+            this.api()
+            .columns()
+            .every(function () {
+                var number_col = this[0][0]
+
+                // if(number_col == 0 || number_col == 2){
                 
-                columns: [
-                    { data: 'name', name: 'name' },
-                    { data: 'typeNumID', name: 'numID'},
-                    { data: 'direccion', name: 'direccion' , orderable:false, searchable:false},
-                    { data: 'telefono', name: 'telefono' , orderable:false, searchable:false},
-                    {data: 'marginPorc', name:'marginPorc'},
-                    { data: 'date_created', name: 'date_created', orderable:false, searchable:false },
-                    { data: 'actions', name: 'actions', orderable:false, searchable:false },
-                ]
-        });
+                    let column = this;
+                    let title = column.header().textContent;
+
+                    // Create input element
+                    let input = document.createElement('input');
+                    input.placeholder = title;
+                    input.classList.add("form-control");
+                    column.header().replaceChildren(input);
+
+                    // Event listener for user input
+                    input.addEventListener('keyup', () => {
+                        if (column.search() !== this.value) {
+                            column.search(input.value).draw();
+                        }
+                    });
+                // }
+                
+            });
+        }
+    });
     $('#search-form').on('submit', function(e) {
         ClientsTable.draw();
         e.preventDefault();

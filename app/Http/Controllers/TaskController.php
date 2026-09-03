@@ -82,4 +82,22 @@ class TaskController extends Controller
     {
         //
     }
+    public function getTasksByClient($clienteId)
+    {
+        $tareas = Task::where('id_cliente', $clienteId)->whereNull('tasks.task_Principal')->get();
+        return response()->json(['tareas' => $tareas]);
+    }
+
+    public function getTaskDetails($id)
+    {
+        $tarea = Task::where('task_Principal', $id)
+        ->leftJoin('contacto_clientes', 'contacto_clientes.id', '=', 'tasks.id_contact')
+        ->leftJoin('users', 'users.id', '=', 'tasks.id_asesor')
+        ->select('tasks.*', 'contacto_clientes.name as nombre_contacto','users.name as created_by') // Ajusta según los campos que necesites
+        ->latest('tasks.created_at') // Ordena por fecha de creación (o usa otro campo si es necesario)
+        ->first(); // Obtiene solo el último registro
+    
+
+        return response()->json(['tarea' => $tarea]);
+    }
 }

@@ -1,4 +1,4 @@
-/* Dore Theme Select & Initializer Script 
+/* Dore Theme Select & Initializer Script
 
 Table of Contents
 
@@ -10,6 +10,10 @@ Table of Contents
 function loadStyle(href, callback) {
     for (var i = 0; i < document.styleSheets.length; i++) {
         if (document.styleSheets[i].href == href) {
+            // Si el CSS ya existe, ejecutar el callback inmediatamente
+            if (callback) {
+                callback();
+            }
             return;
         }
     }
@@ -21,6 +25,11 @@ function loadStyle(href, callback) {
     if (callback) {
         link.onload = function () {
             callback();
+        };
+        // Fallback en caso de que onload no se dispare
+        link.onerror = function() {
+            console.warn("Error loading CSS:", href);
+            callback(); // Ejecutar callback de todos modos
         };
     }
     var mainCss = $(head).find('[href$="main.css"]');
@@ -93,7 +102,7 @@ function loadStyle(href, callback) {
       <label class="custom-control-label" for="rtlRadio">Rtl</label>
     </div>
   </div>
-  <a href="#" class="theme-button"> <i class="simple-icon-magic-wand"></i> </a>
+
   </div>
   `;
 
@@ -129,7 +138,30 @@ function loadStyle(href, callback) {
     $(".radius-radio[data-radius='" + radius + "']").attr("checked", true);
     $("#switchDark").attr("checked", theme.indexOf("dark") > 0 ? true : false);
 
-    loadStyle("../../css/" + theme, onStyleComplete);
+    // Get the base URL dynamically
+    var pathArray = window.location.pathname.split('/');
+    var baseUrl = window.location.origin;
+    // Add path segments until we reach 'public' or use default structure
+    for (var i = 1; i < pathArray.length; i++) {
+        baseUrl += '/' + pathArray[i];
+        if (pathArray[i] === 'public' || pathArray[i+1] === 'crm' || pathArray[i+1] === 'home') {
+            break;
+        }
+    }
+    if (!baseUrl.endsWith('/')) baseUrl += '/';
+    loadStyle(baseUrl + "css/" + theme, onStyleComplete);
+
+    // Fallback: Si después de 3 segundos el spinner sigue visible, ocultarlo
+    setTimeout(function() {
+        if ($("body").hasClass("show-spinner")) {
+            console.warn("Force hiding spinner due to timeout");
+            $("body").removeClass("show-spinner");
+            if (typeof $.fn.dore === 'function') {
+                $("body").dore();
+            }
+        }
+    }, 3000);
+
     function onStyleComplete() {
         setTimeout(onStyleCompleteDelayed, 300);
     }

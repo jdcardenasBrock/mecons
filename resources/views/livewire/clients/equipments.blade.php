@@ -12,7 +12,7 @@
                         <div class="form-row col-12">
                             <div class="form-group col-4">
                                 <label for="marca">Marca</label>
-                                <select id="marca" class="form-control" wire:model="marcaSeleccionada">
+                                <select id="marca" class="form-control" wire:model.live="marcaSeleccionada">
                                     <option value="">Seleccione una Marca</option>
                                     @foreach($marcas as $marca)
                                     <option value="{{ $marca->id }}">{{ $marca->nombre }}</option>
@@ -25,7 +25,7 @@
                             @if (!is_null($marcaSeleccionada))
                             <div class="form-group col-4">
                                 <label for="modelo">Modelo</label>
-                                <select id="modelo" class="form-control" wire:model="modeloSeleccionado">
+                                <select id="modelo" class="form-control" wire:model.live="modeloSeleccionado">
                                     <option value="">Seleccione un Modelo</option>
                                     @foreach($modelos as $modelo)
                                     <option value="{{ $modelo->id }}">{{ $modelo->nombre }}</option>
@@ -39,7 +39,7 @@
                             @if (!is_null($modeloSeleccionado))
                             <div class="form-group col-4">
                                 <label for="nombre_modelo">Nombre del Modelo</label>
-                                <select id="nombre_modelo" class="form-control" wire:model="nombreModeloSeleccionado">
+                                <select id="nombre_modelo" class="form-control" wire:model.live="nombreModeloSeleccionado">
                                     <option value="">Seleccione un Nombre</option>
                                     @foreach($nombreModelos as $nombreModelo)
                                     <option value="{{ $nombreModelo->id }}">{{ $nombreModelo->nombre }}</option>

@@ -36,7 +36,7 @@ class ProjectList extends Component
                                  ->orWhere('engineer_in_charge', 'like', '%' . $this->search . '%')
                                  ->orWhere('architect_in_charge', 'like', '%' . $this->search . '%')
                                  ->get();
-    }
+    } 
     public function render()
     {
         return view('livewire.construction.project-list',['projects'=>$this->projects]);

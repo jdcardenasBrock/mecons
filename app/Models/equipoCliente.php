@@ -15,7 +15,7 @@ class equipoCliente extends Model
    
     public function client()
     {
-        return $this->belongsTo(clients::class, 'id');
+        return $this->belongsTo(clients::class, 'id'); 
     }
     public function marca()
     {

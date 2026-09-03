@@ -7,9 +7,14 @@ use App\Http\Controllers\PermissionController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\ClientsController;
+use App\Http\Controllers\CategoriasClienteController;
 use App\Http\Controllers\ProvidersController;
 use App\Http\Controllers\CotizacionController;
 use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\TaskController;
+use App\Http\Controllers\ReparacionesController;
+use App\Http\Controllers\CategoriaController;
+use App\Http\Controllers\ComponenteController;
 use App\Models\clients;
 
 
@@ -46,6 +51,10 @@ Route::group(['middleware' => 'auth'], function () {
     Route::get('/new_task', function () {
         return view('crm.newTask');
     })->name("new_task");
+
+    Route::get('/view_task/{id}', function ($id) {
+        return view('crm.viewTask', compact('id'));
+    })->name("view_task");
 
     Route::get('/tasks/{taskId}/subtasks', function ($taskId) {
         return view('crm.newsubTask', ['taskId' => $taskId]);
@@ -94,6 +103,19 @@ Route::group(['middleware' => 'auth'], function () {
         return view('clients.general');
     })->name('equipo_clientes');
 
+    // Rutas para gestión de categorías de clientes (asignación)
+    Route::get('clients/{id}/categorias', [App\Http\Controllers\ClientsController::class, 'getCategorias'])->name('clients.getCategorias');
+    Route::get('categorias/all', [App\Http\Controllers\ClientsController::class, 'getAllCategorias'])->name('categorias.getAll');
+    Route::post('clients/{id}/categorias/assign', [App\Http\Controllers\ClientsController::class, 'assignCategorias'])->name('clients.assignCategorias');
+    Route::post('clients/{id}/categorias/add', [App\Http\Controllers\ClientsController::class, 'addCategoria'])->name('clients.addCategoria');
+    Route::delete('clients/{id}/categorias/remove', [App\Http\Controllers\ClientsController::class, 'removeCategoria'])->name('clients.removeCategoria');
+
+    // Rutas para CRUD de categorías de clientes (maestro)
+    Route::get('categorias-clientes/list', [App\Http\Controllers\CategoriasClienteController::class, 'list'])->name('categorias-clientes.list');
+    Route::resource('categorias-cliente', CategoriasClienteController::class);
+    Route::resource('categorias-clientes', CategoriasClienteController::class);
+    Route::get('datatableCategoriasCliente', [App\Http\Controllers\CategoriasClienteController::class, 'getData'])->name('CategoriasCliente.data');
+
 
     Route::get('/export-references', [App\Http\Controllers\ReferencesController::class, 'export'])->name('export.references');
 
@@ -122,4 +144,22 @@ Route::group(['middleware' => 'auth'], function () {
     Route::get('ajax/request/showProvider', function () {
         return false;
     })->name('ajax.ruta.showProvider');
+
+    Route::get('/api/tareas/{clienteId}', [TaskController::class, 'getTasksByClient']);
+    Route::get('/api/tarea/{id}', [TaskController::class, 'getTaskDetails']);
+
+    // Resources para el modulo de reparaciones
+    Route::resource('reparaciones', ReparacionesController::class);
+    Route::get('datatableReparaciones', [App\Http\Controllers\ReparacionesController::class, 'anyData'])->name('reparaciones.data');
+    Route::get('reparaciones/ajax/modelos/{marca_id}', [App\Http\Controllers\ReparacionesController::class, 'getModelos'])->name('reparaciones.getModelos');
+    Route::get('reparaciones/ajax/nombres/{modelo_id}', [App\Http\Controllers\ReparacionesController::class, 'getNombres'])->name('reparaciones.getNombres');
+    Route::get('reparaciones/ajax/componentes/{categoria_id?}', [App\Http\Controllers\ReparacionesController::class, 'getComponentes'])->name('reparaciones.getComponentes');
+
+    // CRUD Categorías
+    Route::resource('categorias', CategoriaController::class);
+    Route::get('datatableCategorias', [CategoriaController::class, 'anyData'])->name('categorias.data');
+
+    // CRUD Componentes
+    Route::resource('componentes', ComponenteController::class);
+    Route::get('datatableComponentes', [ComponenteController::class, 'anyData'])->name('componentes.data');
 });

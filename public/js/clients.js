@@ -56,7 +56,7 @@ $(document).ready(function () {
         if ($("#id_user_create").val() == "") {
             alert("No se encuentra el id del usuario");
             $("#id_user_create").focus();
-            return false;
+            return false; 
         }
         let confirmacion = confirm("¿Esta seguro de agregar esta información?");
         if (confirmacion) {
@@ -146,5 +146,6 @@ $(document).ready(function () {
         }
 
         return false;
-    });
+    });   
+
 });

@@ -77,8 +77,10 @@ class Equipments extends Component
     }
     public function updatedMarcaSeleccionada($marcaId)
     {
+        \Log::info('Marca seleccionada: ' . $marcaId);
         // Cargar los modelos según la marca seleccionada
         $this->modelos = modelos::where('marca_id', $marcaId)->get();
+        \Log::info('Modelos cargados: ' . $this->modelos->count());
         $this->modeloSeleccionado = null; // Resetear selección
         $this->nombreModelos = [];
     }
@@ -114,10 +116,19 @@ class Equipments extends Component
     }
     public function updateEquipos()
     {
+        $this->validate([
+            'marcaSeleccionada' => 'required',
+            'modeloSeleccionado' => 'required',
+            'nombreModeloSeleccionado' => 'required',
+            'serial' => 'required',
+            'numero_interno' => 'required',
+            'ubicacion' => 'required',
+        ]);
+
         $equipo = equipoCliente::findOrFail($this->equipmentId);
-        $equipo->marca = $this->marca;
-        $equipo->nombre_modelo = $this->nombre_modelo;
-        $equipo->modelo = $this->modelo;
+        $equipo->marca = $this->marcaSeleccionada;
+        $equipo->modelo = $this->modeloSeleccionado;
+        $equipo->nombre_modelo = $this->nombreModeloSeleccionado;
         $equipo->serial = $this->serial;
         $equipo->numero_interno = $this->numero_interno;
         $equipo->ubicacion = $this->ubicacion;
@@ -139,6 +150,14 @@ class Equipments extends Component
         $this->serial = null;
         $this->numero_interno = null;
         $this->ubicacion = null;
+
+        // Resetear selectores en cascada
+        $this->marcaSeleccionada = null;
+        $this->modeloSeleccionado = null;
+        $this->nombreModeloSeleccionado = null;
+        $this->modelos = [];
+        $this->nombreModelos = [];
+
         $this->resetValues();
     }
 
@@ -159,9 +178,22 @@ class Equipments extends Component
 
         if ($this->equipmentId != null) {
             $this->EditEquipo = equipoCliente::where('id', '=', $this->equipmentId)->first();
-            $this->marca = $this->EditEquipo->marca;
-            $this->nombre_modelo = $this->EditEquipo->nombre_modelo;
-            $this->modelo = $this->EditEquipo->modelo;
+
+            // Cargar los selectores en cascada
+            $this->marcaSeleccionada = $this->EditEquipo->marca;
+            $this->modeloSeleccionado = $this->EditEquipo->modelo;
+            $this->nombreModeloSeleccionado = $this->EditEquipo->nombre_modelo;
+
+            // Cargar los modelos para la marca seleccionada
+            if ($this->marcaSeleccionada) {
+                $this->modelos = modelos::where('marca_id', $this->marcaSeleccionada)->get();
+            }
+
+            // Cargar los nombres de modelo para el modelo seleccionado
+            if ($this->modeloSeleccionado) {
+                $this->nombreModelos = nombre_modelos::where('modelo_id', $this->modeloSeleccionado)->get();
+            }
+
             $this->serial = $this->EditEquipo->serial;
             $this->numero_interno = $this->EditEquipo->numero_interno;
             $this->ubicacion = $this->EditEquipo->ubicacion;

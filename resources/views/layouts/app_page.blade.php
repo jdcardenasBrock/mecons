@@ -35,7 +35,9 @@
     <link rel="stylesheet" href="{{ asset('css/jquery.dataTables.min.css')}}" />
     <link rel="stylesheet" href="{{ asset('css/dore.light.bluenavy.min.css')}}" />
     @stack('styles')
-    @livewireStyles
+    @if(View::hasSection('livewire'))
+        @livewireStyles
+    @endif
 </head>
 
 
@@ -143,13 +145,18 @@
                         </a>
                     </li>
                     <li>
+                        <a href="#reparaciones" style="text-align: center">
+                            <i class="iconsminds-wrench"></i> Maestro de Reparaciones
+                        </a>
+                    </li>
+                    <li>
                         <a href="{{route('crm')}}" style="text-align: center">
                             <i class="iconsminds-optimization"></i> CRM
                         </a>
                     </li>
                     @can('visualizar_cliente')
                     <li>
-                        <a href="{{route('clients.index')}}" style="text-align: center">
+                        <a href="{{ route('clients.index') }}" style="text-align: center">
                             <i class="iconsminds-business-mens"></i> Maestro Clientes
                         </a>
                     </li>
@@ -177,6 +184,41 @@
         <div class="sub-menu">
             <div class="scroll">
 
+                <ul class="list-unstyled" data-link="clientes">
+                    <li>
+                        <a href="{{ route('clients.index') }}">
+                            <i class="simple-icon-people"></i> <span class="d-inline-block">Maestro de Clientes</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <ul class="list-unstyled" data-link="reparaciones">
+                    <li>
+                        <a href="#" data-toggle="collapse" data-target="#collapseReparaciones" aria-expanded="true"
+                            aria-controls="collapseReparaciones" class="rotate-arrow-icon opacity-50">
+                            <i class="simple-icon-arrow-down"></i> <span class="d-inline-block">Maestro de Reparaciones</span>
+                        </a>
+                        <div id="collapseReparaciones" class="collapse show">
+                            <ul class="list-unstyled inner-level-menu">
+                                <li>
+                                    <a href="{{ route('reparaciones.index') }}">
+                                        <i class="simple-icon-wrench"></i> <span class="d-inline-block">Reparaciones</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="{{ route('categorias.index') }}">
+                                        <i class="simple-icon-folder"></i> <span class="d-inline-block">Categorías</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="{{ route('componentes.index') }}">
+                                        <i class="simple-icon-settings"></i> <span class="d-inline-block">Componentes</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+                </ul>
 
                 <ul class="list-unstyled" data-link="permissions">
 
@@ -276,9 +318,11 @@
             }
         });
     </script>
+    @if(View::hasSection('livewire'))
+        @livewireScripts
+    @endif
     @stack('scripts')
-    @livewireScripts
-    <script src="//unpkg.com/alpinejs" defer></script>
+    <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
 </body>
 
 </html>
